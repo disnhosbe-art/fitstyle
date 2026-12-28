@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit & Style - Be Fit, Be Stylish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top" id="top">
+  <header>
+    <div id="burger" onclick="document.querySelector('nav').classList.toggle('show')">☰</div>
+    <div class="logo" onclick="aller('top')">
+      <svg width="46" height="28" viewBox="0 0 46 30" fill="none" stroke="#ff5fb2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 10 C23 3 31 3 31 9 C31 13 23 14 23 18 M23 18 L3 27 H43 Z"/></svg>
+      <b>FIT & <span>STYLE</span></b>
+    </div>
+    <div class="search"><input placeholder="Rechercher un produit..." aria-label="Rechercher un produit" oninput="chercher(this.value)" onkeydown="if(event.key==='Enter')voirResultats()">
+      <button class="loupe" aria-label="Rechercher" onclick="voirResultats()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg></button></div>
+    <div class="icons"><span>👤</span><span id="cartIcon" onclick="togglePanel()">🛒<span id="count">0</span></span></div>
+  </header>
+  <nav>
+    <a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Accueil</a>
+    <a href="#femmes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M12 14v8M8.5 18.5h7"/></svg>Femmes</a>
+    <a href="#hommes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 20 4M14 4h6v6"/></svg>Hommes</a>
+    <a href="#chaussures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V8l5 1c1 3 4 3 6 2l3 3 5 1.5c1 .5 1 2 1 2.500zM2 18h20"/></svg>Chaussures</a>
+    <a href="#accessoires"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Accessoires</a>
+    <a href="#promotions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.500" cy="7.500" r="1"/></svg>Promotions</a>
+  </nav>
+</div>
+
+<section class="hero" id="accueil">
+  <div>
+    <h1>FIT & <span>STYLE</span></h1>
+    <em>Be Fit, Be Stylish</em>
+    <button class="btn" onclick="aller('femmes')">Découvrir la collection →</button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1538805060523-7b0f6b1e3b1b?auto=format&fit=crop&w=1100&q=85" alt="Collection sportive Fit & Style">
+</section>
+
+<h2>Nos catégories</h2>
+<section class="cats">
+  <button class="cat photo" onclick="aller('femmes')"><img src="images/tenues.webp" alt="Tenues Sportives"></button>
+  <button class="cat photo" onclick="aller('chaussures')"><span class="carte4">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85" alt="">
+    <span class="etiquette"><i>👟</i><span>Chaussures<br><em>Sportives</em></span><b>→</b></span></span></button>
+  <button class="cat photo" onclick="aller('accessoires')"><img src="images/sacs.webp" alt="Sacs de Sport"></button>
+  <button class="cat photo" onclick="aller('accessoires')"><img src="images/accessoires.webp" alt="Accessoires Sportifs"></button>
+</section>
+
+<div id="sections"></div>
+
+<section class="perks">
+  <div>🔒 Paiement sécurisé</div>
+  <div>🚚 Livraison partout au Maroc</div>
+  <div>🎧 Service client réactif</div>
+</section>
+
+<footer>Découvrez notre boutique en ligne · <span>www.fitandstyle.ma</span></footer>
+
+<button id="haut" onclick="aller('top')">↑</button>
+
+<aside id="panel">
+  <h3>Mon panier <span style="cursor:pointer;float:right" onclick="togglePanel()">✕</span></h3>
+  <div id="lines"></div>
+  <p style="margin-top:14px"><b>Total : <span id="total">0</span> DH</b></p>
+  <button class="btn" style="margin-top:12px;width:100%" onclick="alert('Commande envoyée (démo)')">Commander</button>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
